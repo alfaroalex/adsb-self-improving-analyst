@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+runs/*
+!runs/.gitkeep
+models/
+config.local.yaml
+*.bin
+.claude/
+# Raw data that could locate the receiver: keep local
+bench/results_*.jsonl
+bench/cases.jsonl
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.iq
+*.sc16
+*.log
+# Secrets
+.env
+.env.*
+api_key

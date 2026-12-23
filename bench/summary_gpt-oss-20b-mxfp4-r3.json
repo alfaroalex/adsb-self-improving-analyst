@@ -1,0 +1,7 @@
+{
+ "label": "gpt-oss-20b-mxfp4-r3",
+ "model": "gpt-oss-20b-MXFP4.gguf",
+ "peak_gpu_mb": 16091,
+ "gen_tokens_per_s": 155.4,
+ "prompt_tokens_per_s": 180.6
+}

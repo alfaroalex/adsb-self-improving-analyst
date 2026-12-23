@@ -1,0 +1,11 @@
+# Python 3.12. Install with:  python -m pip install -r requirements.txt
+duckdb==2.0.1
+matplotlib==3.11.2
+numpy==2.5.5
+pyarrow==27.0.0
+pydantic==2.14.4
+pytest==8.4.2
+pyModeS==3.7.0
+PyYAML==6.0.5
+requests==2.34.2
+sqlglot==30.41.0

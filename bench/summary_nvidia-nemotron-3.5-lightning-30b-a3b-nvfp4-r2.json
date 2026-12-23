@@ -1,0 +1,7 @@
+{
+ "label": "nvidia-nemotron-3.5-lightning-30b-a3b-nvfp4-r2",
+ "model": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4.gguf",
+ "peak_gpu_mb": 23167,
+ "gen_tokens_per_s": 130.8,
+ "prompt_tokens_per_s": 98.2
+}

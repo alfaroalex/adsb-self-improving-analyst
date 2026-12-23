@@ -1,0 +1,33 @@
+# Analyst configuration. Values here are safe to commit.
+# Put private values (receiver position) in config.local.yaml, which git ignores
+# and which overrides keys in this file.
+
+capture:
+  device: ""                 # bladeRF device string; "" = first bladeRF found
+  dll: 'C:\Program Files\bladeRF\x64\bladeRF.dll'
+  fpga: 'C:\Program Files\bladeRF\hostedxA4.rbf'
+  frequency_hz: 1090000000
+  sample_rate: 4000000       # 4 MS/s = 2 samples per 0.5 us chip (see docs/capture.md)
+  bandwidth_hz: 3000000
+  gain_db: 60                # applied to every port
+  channels: [1, 2]           # receive ports: [1] = RX1 only, [1, 2] = both (synchronized)
+  sample_format: sc16        # sc16 = 16-bit. sc8 (8-bit) is rejected by this FPGA build (sync_rx: invalid)
+  flush_seconds: 60          # write one Parquet file per minute (crash-safe)
+  out_dir: data/frames
+
+receiver:                    # set real values in config.local.yaml
+  lat: null
+  lon: null
+
+llm:
+  base_url: http://127.0.0.1:8080/v1    # llama.cpp server (OpenAI-compatible API)
+  model: gpt-oss-20b-MXFP4.gguf          # informational; the server decides which model runs
+  reasoning_effort: low                  # gpt-oss only: low | medium | high
+  temperature_question: 0.8              # question generation: some variety
+  temperature_answer: 0.1                # answers: near-deterministic
+  max_tokens: 4096             # includes gpt-oss's hidden reasoning; 2048 cut answers off
+  timeout_s: 180
+
+embed:
+  base_url: http://127.0.0.1:8081/v1
+  model: embeddinggemma-300M-Q8_0.gguf

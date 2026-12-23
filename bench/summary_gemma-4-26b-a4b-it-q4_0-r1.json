@@ -1,0 +1,7 @@
+{
+ "label": "gemma-4-26b-a4b-it-q4_0-r1",
+ "model": "gemma-4-26B-A4B-it-Q4_0.gguf",
+ "peak_gpu_mb": 19400,
+ "gen_tokens_per_s": 137.8,
+ "prompt_tokens_per_s": 156.9
+}

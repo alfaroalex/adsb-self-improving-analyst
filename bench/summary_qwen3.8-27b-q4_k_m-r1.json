@@ -1,0 +1,7 @@
+{
+ "label": "qwen3.8-27b-q4_k_m-r1",
+ "model": "Qwen3.8-27B-Q4_K_M.gguf",
+ "peak_gpu_mb": 23621,
+ "gen_tokens_per_s": 29.1,
+ "prompt_tokens_per_s": 34.3
+}
