@@ -17,7 +17,6 @@ import argparse
 import json
 import time
 from datetime import timedelta
-from pathlib import Path
 
 from sia import answerer, config, db, detectors, ingest, llm, memory, questioner, replay, scoring, verify, watch
 from sia.evolve import Evolver

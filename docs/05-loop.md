@@ -16,6 +16,8 @@ Principle: **the model proposes, code verifies.**
 4. **Answer (model).** It sees only the rows (IDs shown as `S12`/`E4051`) and writes ≤ 120 words
    citing them.
 5. **Verify (code).** Every cited ID must be in the rows it was shown or the observation's evidence.
+   A result with no record IDs (a count, an average) is cited by its query label, `[Q1]`, allowed
+   only if that query ran and returned rows.
    Every number must match a retrieved value, a row count, an SQL constant, or a difference of two
    retrieved values. *Grounded* = all queries ran, rows came back, ≥ 1 citation, 100% valid
    citations, ≥ 80% supported numbers, and the answer does not say it could not answer.
@@ -29,6 +31,6 @@ Principle: **the model proposes, code verifies.**
 - *Why not a fixed query DSL?* Raw SQL behind a strict gate was faster to build and the bake-off
   measures how often it is valid; the repair step and the reward pressure handle the rest.
 - *Can the verifier be fooled?* It checks provenance and numbers, not interpretation: a valid
-  citation can support a weak conclusion. That is what the judge and the human ratings are for.
+  citation can support a weak conclusion. That is what the blind judge is for (`eval/judge.py`).
 - *Why "grounded" requires rows?* Otherwise the cheapest high-reward move is asking questions
   whose answer is "nothing found". Human questions accept a verified empty result.
