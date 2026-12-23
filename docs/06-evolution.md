@@ -89,6 +89,45 @@ judge agrees with the reward that evolution now does no harm, and confirms it ha
 questions sharper, which is what the second next step below targets. (3 of 540 judgments failed to
 parse and are left out.)
 
+## Replication: three learners, fresh data
+Round 3 was one evolve run, a sample of one. To test whether learning works reliably, two more
+learners were trained from scratch with different seeds (B, C) on the same evolve and validation
+windows (21:12–06:00, 06:00–07:45). All three were then tested, frozen, on traffic recorded after
+everything else: from 12:56. Same budget, 3 seeds each. Learning code unchanged.
+
+```
+python -m eval.experiment --val 0.3468 --split 0.4158 --test-from 0.6201 --tag _fresh --evolve-dir evolve --skip-evolve --skip-select
+python -m eval.experiment --val 0.3468 --split 0.4158 --test-from 0.6201 --tag _b --evolve-seed 1 --arms final
+python -m eval.experiment --val 0.3468 --split 0.4158 --test-from 0.6201 --tag _c --evolve-seed 2 --arms final
+```
+
+| Arm | Mean reward | ± SD over seeds | Grounded | Most-used strategy |
+|---|---|---|---|---|
+| Learner A (round 3's) | **0.427** | 0.019 | 66% | descriptive 62% |
+| Learner B | 0.294 | 0.037 | 45% | baseline_deviation_analysis 37% (invented) |
+| Learner C | **0.489** | 0.046 | 74% | descriptive 63% |
+| Gen 0 (untrained) | 0.316 | 0.016 | 47% | even spread |
+| Random | 0.349 | 0.014 | 52% | even spread |
+
+**Reading.** Two of three learners beat both baselines on every seed, by about 3–6 times the
+baseline noise (gen 0 vs random differ by 0.03). The third did worse. The winners share one
+learned behaviour: they settle on "descriptive", the style that scores best everywhere.
+
+**Why learner B failed.** At its first reflection, after only a few early questions, the model
+retired "descriptive". From then on B could only use weaker seed styles and two styles it invented,
+which scored 0.24 and 0.31 on test. Probation guards against bad *new* strategies; nothing guards
+the *seed* strategies against being retired on thin evidence. That is the next fix: seed
+strategies are never retired, only down-weighted by the bandit, which already handles this
+safely. It was not applied here, so the replication tests the locked code.
+
+**Judge (blind, 1–5, never used as reward):** learner C 3.53 ±0.09, learner A 3.48 ±0.09,
+gen 0 3.39 ±0.08, random 3.35 ±0.05, learner B 3.21 ±0.12 (896 of 900 judged). Same order as the
+reward, with smaller gaps: the winning learners' questions are rated somewhat better, not only
+better grounded, and B's are rated worst.
+
+So: strategy learning works when it is allowed to keep the evidence-backed winner. One-shot
+retirement by the reflecting model is the failure mode.
+
 ## Honest limits
 - The test windows cover later, busier hours than the evolve window (night): a different traffic mix.
 - Three seeds give error bars, not significance.
